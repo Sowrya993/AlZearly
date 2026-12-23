@@ -1,0 +1,119 @@
+[
+  {
+    "model": "info.test", "pk": 1,
+    "fields": {
+      "short_name": "MMSE",
+      "name_en": "MMSE (Mini-Mental State Examination)",
+      "name_te": "ఎంఎంఎస్ఈ (మినీ-మెంటల్ స్టేట్ పరీక్ష)",
+      "name_hi": "एमएमएसई (मिनी-मेंटल स्टेट परीक्षा)",
+      "description_en": "A 30-mark question paper that checks memory, attention and language.",
+      "description_te": "జ్ఞాపకశక్తి, శ్రద్ధ మరియు భాషను పరీక్షించే 30 మార్కుల ప్రశ్నాపత్రం.",
+      "description_hi": "30 अंकों का प्रश्नपत्र जो याददाश्त, ध्यान और भाषा की जाँच करता है।",
+      "cost_min": 500, "cost_max": 1500, "display_order": 1
+    }
+  },
+  {
+    "model": "info.test", "pk": 2,
+    "fields": {
+      "short_name": "MoCA",
+      "name_en": "MoCA (Montreal Cognitive Assessment)",
+      "name_te": "మోకా (మాంట్రియల్ కాగ్నిటివ్ అసెస్‌మెంట్)",
+      "name_hi": "मोका (मॉन्ट्रियल कॉग्निटिव असेसमेंट)",
+      "description_en": "A short test to find mild memory and thinking problems.",
+      "description_te": "స్వల్ప జ్ఞాపకశక్తి మరియు ఆలోచనా సమస్యలను గుర్తించే చిన్న పరీక్ష.",
+      "description_hi": "हल्की याददाश्त और सोचने की समस्याओं का पता लगाने वाली छोटी परीक्षा।",
+      "cost_min": 500, "cost_max": 1500, "display_order": 2
+    }
+  },
+  {
+    "model": "info.test", "pk": 3,
+    "fields": {
+      "short_name": "Neuro exam",
+      "name_en": "Neurological examination",
+      "name_te": "నాడీ సంబంధిత పరీక్ష",
+      "name_hi": "तंत्रिका जाँच (न्यूरोलॉजिकल परीक्षा)",
+      "description_en": "The doctor checks reflexes, balance, speech and senses.",
+      "description_te": "డాక్టర్ రిఫ్లెక్స్‌లు, సమతుల్యత, మాట మరియు ఇంద్రియాలను పరీక్షిస్తారు.",
+      "description_hi": "डॉक्टर रिफ्लेक्स, संतुलन, बोलने की क्षमता और इंद्रियों की जाँच करते हैं।",
+      "cost_min": 500, "cost_max": 2000, "display_order": 3
+    }
+  },
+  {
+    "model": "info.test", "pk": 4,
+    "fields": {
+      "short_name": "Blood tests",
+      "name_en": "Blood tests",
+      "name_te": "రక్త పరీక్షలు",
+      "name_hi": "रक्त जाँच",
+      "description_en": "Rule out other causes such as thyroid problems or vitamin B12 deficiency.",
+      "description_te": "థైరాయిడ్ సమస్యలు లేదా విటమిన్ B12 లోపం వంటి ఇతర కారణాలను తోసిపుచ్చడానికి చేస్తారు.",
+      "description_hi": "थायरॉइड की समस्या या विटामिन B12 की कमी जैसे अन्य कारणों को अलग करने के लिए।",
+      "cost_min": 1000, "cost_max": 3000, "display_order": 4
+    }
+  },
+  {
+    "model": "info.test", "pk": 5,
+    "fields": {
+      "short_name": "CT scan",
+      "name_en": "CT scan of the brain",
+      "name_te": "మెదడు సీటీ స్కాన్",
+      "name_hi": "मस्तिष्क का सीटी स्कैन",
+      "description_en": "X-ray pictures of the brain to rule out tumour, stroke or bleeding.",
+      "description_te": "కణితి, పక్షవాతం లేదా రక్తస్రావాన్ని తోసిపుచ్చడానికి మెదడు యొక్క ఎక్స్-రే చిత్రాలు.",
+      "description_hi": "ट्यूमर, स्ट्रोक या रक्तस्राव को अलग करने के लिए मस्तिष्क की एक्स-रे तस्वीरें।",
+      "cost_min": 2000, "cost_max": 5000, "display_order": 5
+    }
+  },
+  {
+    "model": "info.test", "pk": 6,
+    "fields": {
+      "short_name": "MRI scan",
+      "name_en": "MRI scan of the brain",
+      "name_te": "మెదడు ఎంఆర్ఐ స్కాన్",
+      "name_hi": "मस्तिष्क का एमआरआई स्कैन",
+      "description_en": "Detailed pictures of the brain that show shrinking of brain parts.",
+      "description_te": "మెదడు భాగాలు కుంచించుకుపోవడాన్ని చూపించే మెదడు యొక్క వివరమైన చిత్రాలు.",
+      "description_hi": "मस्तिष्क की विस्तृत तस्वीरें जो मस्तिष्क के हिस्सों का सिकुड़ना दिखाती हैं।",
+      "cost_min": 4000, "cost_max": 10000, "display_order": 6
+    }
+  },
+  {
+    "model": "info.test", "pk": 7,
+    "fields": {
+      "short_name": "PET scan",
+      "name_en": "PET scan",
+      "name_te": "పెట్ స్కాన్",
+      "name_hi": "पीईटी स्कैन",
+      "description_en": "Shows brain activity and harmful protein deposits in the brain.",
+      "description_te": "మెదడు పనితీరును మరియు మెదడులో పేరుకుపోయిన హానికరమైన ప్రోటీన్లను చూపిస్తుంది.",
+      "description_hi": "मस्तिष्क की गतिविधि और मस्तिष्क में हानिकारक प्रोटीन के जमाव को दिखाता है।",
+      "cost_min": 15000, "cost_max": 30000, "display_order": 7
+    }
+  },
+  {
+    "model": "info.test", "pk": 8,
+    "fields": {
+      "short_name": "CSF test",
+      "name_en": "CSF test (lumbar puncture)",
+      "name_te": "సీఎస్ఎఫ్ పరీక్ష (లంబార్ పంక్చర్)",
+      "name_hi": "सीएसएफ जाँच (लम्बर पंक्चर)",
+      "description_en": "Tests the fluid around the spine for Alzheimer's proteins.",
+      "description_te": "అల్జీమర్స్ ప్రోటీన్ల కోసం వెన్నెముక చుట్టూ ఉన్న ద్రవాన్ని పరీక్షిస్తుంది.",
+      "description_hi": "अल्ज़ाइमर प्रोटीन के लिए रीढ़ के आसपास के तरल की जाँच करता है।",
+      "cost_min": 5000, "cost_max": 15000, "display_order": 8
+    }
+  },
+  {
+    "model": "info.test", "pk": 9,
+    "fields": {
+      "short_name": "APOE gene",
+      "name_en": "Genetic test (APOE)",
+      "name_te": "జన్యు పరీక్ష (APOE)",
+      "name_hi": "आनुवंशिक जाँच (APOE)",
+      "description_en": "Checks for a gene that increases the risk of Alzheimer's.",
+      "description_te": "అల్జీమర్స్ ప్రమాదాన్ని పెంచే జన్యువు కోసం పరీక్షిస్తుంది.",
+      "description_hi": "उस जीन की जाँच करता है जो अल्ज़ाइमर का खतरा बढ़ाता है।",
+      "cost_min": 5000, "cost_max": 10000, "display_order": 9
+    }
+  }
+]

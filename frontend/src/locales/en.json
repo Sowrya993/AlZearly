@@ -1,0 +1,309 @@
+{
+  "app": {
+    "name": "AlzEarly",
+    "tagline": "Early awareness. Better tomorrows.",
+    "descriptor": "Brain health guide"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "te": "తెలుగు",
+    "hi": "हिन्दी"
+  },
+  "nav": {
+    "about": "About Alzheimer's",
+    "tests": "Tests",
+    "prediction": "Prediction",
+    "hospitals": "Hospitals",
+    "history": "History",
+    "logout": "Log out",
+    "soon": "Soon",
+    "menu": "Menu",
+    "hello": "Hello, {{name}}"
+  },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "loginSubtitle": "Log in to continue to AlzEarly",
+    "createTitle": "Create your account",
+    "createSubtitle": "Choose your sign-in details and preferred language.",
+    "fullName": "Full name",
+    "fullNamePh": "Your full name",
+    "username": "Username",
+    "usernamePh": "e.g. ravi_kumar",
+    "password": "Password",
+    "passwordPh": "At least 8 characters",
+    "confirmPassword": "Confirm password",
+    "confirmPh": "Repeat password",
+    "language": "Preferred language",
+    "login": "Log in",
+    "loggingIn": "Logging in…",
+    "register": "Create account",
+    "registering": "Creating account…",
+    "noAccount": "New to AlzEarly?",
+    "createOne": "Create an account",
+    "haveAccount": "Already have an account?",
+    "loginHere": "Log in",
+    "show": "Show password",
+    "hide": "Hide password",
+    "rules": {
+      "username": "4–20 letters, numbers, _ or .",
+      "length": "At least 8 characters",
+      "letter": "Contains a letter",
+      "number": "Contains a number",
+      "match": "Both passwords match"
+    },
+    "strength": {
+      "label": "Strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "heroTitle": "Understand the changes that matter",
+    "heroText": "Learn about Alzheimer’s, recognize common signs and explore the tests a doctor may recommend.",
+    "secure": "Your password is stored only as a protected hash.",
+    "welcome": "Welcome",
+    "loginTagline": "Continue your journey towards better brain health.",
+    "features": {
+      "title": "Everything you need in one place",
+      "learn": "Learn",
+      "learnText": "Understand Alzheimer's disease and its signs.",
+      "explore": "Explore",
+      "exploreText": "Discover cognitive tests & assessments.",
+      "track": "Understand",
+      "trackText": "Get insights, track and monitor your risk."
+    },
+    "loginPasswordPh": "Enter your password",
+    "passwordRequirements": "Password requirements"
+  },
+  "errors": {
+    "required": "Please fill in all fields.",
+    "fields_required": "Please enter your username and password.",
+    "name_required": "Please enter your full name.",
+    "invalid_credentials": "Invalid username or password.",
+    "username_taken": "This username is already taken.",
+    "username_format": "Username must be 4–20 characters: letters, numbers, _ or .",
+    "password_weak": "Password needs at least 8 characters with a letter and a number.",
+    "password_mismatch": "The two passwords do not match.",
+    "network": "Cannot reach the server. Please check that the backend is running.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "common": {
+    "disclaimer": "This application is a screening aid, not a diagnosis. Please consult a doctor.",
+    "close": "Close"
+  },
+  "about": {
+    "eyebrow": "Understanding Alzheimer's",
+    "title": "What is Alzheimer's disease?",
+    "intro": "Alzheimer's disease is a brain disorder in which brain cells slowly get damaged and die. Because of this, the person gradually loses memory, thinking power and the ability to do daily work. It is the most common cause of dementia — the loss of memory and thinking skills.",
+    "ctaRisk": "Check your risk",
+    "ctaTests": "See the tests",
+    "stats": {
+      "s1v": "60+",
+      "s1l": "Age group most often affected",
+      "s2v": "60–70%",
+      "s2l": "of all dementia cases are Alzheimer's",
+      "s3v": "3",
+      "s3l": "Stages: mild, moderate and severe"
+    },
+    "brain": {
+      "title": "What happens inside the brain?",
+      "text": "Healthy brain cells (neurons) keep sending messages to each other. In Alzheimer's, sticky protein clumps called amyloid plaques build up between the cells, and twisted fibres called tau tangles form inside them. The messages stop, the cells die and the brain slowly shrinks — starting with the memory centre, the hippocampus.",
+      "healthy": "Healthy brain",
+      "alz": "Alzheimer's brain",
+      "legendSignal": "Messages flowing",
+      "legendPlaque": "Amyloid plaque",
+      "legendDead": "Damaged cell",
+      "hint": "Tap the buttons to compare",
+      "lens": "Microscope view"
+    },
+    "symptoms": {
+      "title": "Common symptoms",
+      "subtitle": "Watch for these warning signs — especially when they keep getting worse over months.",
+      "memory": {
+        "t": "Forgetting recent events",
+        "d": "Forgets recent conversations, names and events, while old memories may stay clear."
+      },
+      "repeat": {
+        "t": "Asking the same question again",
+        "d": "Repeats the same question or story within minutes, without remembering asking it."
+      },
+      "confusion": {
+        "t": "Confused about time and place",
+        "d": "Loses track of the date or season, or gets lost in a familiar place."
+      },
+      "language": {
+        "t": "Trouble speaking, reading or writing",
+        "d": "Struggles to find the right word, follow a conversation or write a sentence."
+      },
+      "mood": {
+        "t": "Changes in mood and behaviour",
+        "d": "Becomes anxious, suspicious, sad or easily upset, and may withdraw from people."
+      },
+      "tasks": {
+        "t": "Difficulty with daily tasks",
+        "d": "Finds it hard to cook, handle money or use a phone — things that were easy before."
+      }
+    },
+    "compare": {
+      "title": "Normal ageing or Alzheimer's?",
+      "subtitle": "Some forgetfulness is normal with age. Here is how to tell the difference.",
+      "normal": "Normal ageing",
+      "alz": "Possible sign of Alzheimer's",
+      "r1n": "Sometimes forgets a name, but remembers it later",
+      "r1a": "Often forgets names and recent events and cannot recall them",
+      "r2n": "Misplaces the keys now and then",
+      "r2a": "Puts things in odd places (keys in the fridge) and cannot retrace steps",
+      "r3n": "Occasionally forgets which day it is",
+      "r3a": "Loses track of the date, the season and the year",
+      "r4n": "Sometimes searches for the right word",
+      "r4a": "Stops in the middle of talking and cannot continue",
+      "area": "Area of change",
+      "topics": {
+        "memory": "Memory",
+        "objects": "Misplacing things",
+        "time": "Time and dates",
+        "words": "Finding words"
+      }
+    },
+    "causes": {
+      "title": "Causes and risk factors",
+      "subtitle": "The exact cause is not fully known, but these factors increase the risk.",
+      "age": {
+        "t": "Age above 60",
+        "d": "The biggest risk factor. The risk keeps rising with every year after 65."
+      },
+      "family": {
+        "t": "Family history",
+        "d": "Having a parent, brother or sister with Alzheimer's raises the risk."
+      },
+      "head": {
+        "t": "Head injury",
+        "d": "Serious or repeated head injuries can damage brain cells."
+      },
+      "diabetes": {
+        "t": "Diabetes",
+        "d": "High blood sugar harms the small blood vessels in the brain."
+      },
+      "bp": {
+        "t": "High blood pressure",
+        "d": "Raised blood pressure reduces healthy blood flow to the brain."
+      },
+      "lifestyle": {
+        "t": "Inactive lifestyle",
+        "d": "Little exercise, poor sleep and loneliness add to the risk."
+      },
+      "hint": "Tap or hover on a factor to learn more"
+    },
+    "stages": {
+      "title": "The three stages",
+      "subtitle": "Symptoms and support needs change as Alzheimer’s progresses. Each person’s experience is different.",
+      "independence": "Independence",
+      "mild": {
+        "t": "Mild",
+        "tag": "Early stage",
+        "d": "Small memory problems. The person is mostly independent but forgets recent events, misplaces things and needs reminders."
+      },
+      "moderate": {
+        "t": "Moderate",
+        "tag": "Middle stage",
+        "d": "Confusion grows. The person needs help with dressing, bathing and daily work, and may wander or get lost."
+      },
+      "severe": {
+        "t": "Severe",
+        "tag": "Late stage",
+        "d": "The person depends fully on others, may lose speech and finds it hard to walk and eat."
+      },
+      "artNote": "The brain network images are conceptual illustrations."
+    },
+    "early": {
+      "title": "Why early detection matters",
+      "text": "An earlier evaluation can help clarify what is causing symptoms and give families more time to plan.",
+      "p1": "Medicines work best in the early stage and can slow down the symptoms.",
+      "p2": "Lifestyle changes — exercise, healthy food and good sleep — help protect the brain.",
+      "p3": "Other treatable causes, such as thyroid problems or low vitamin B12, can be ruled out.",
+      "p4": "The patient and family get time to plan care, money and legal matters.",
+      "chartWith": "Found early and treated",
+      "chartWithout": "Found late",
+      "chartY": "Memory & thinking",
+      "chartX": "Years"
+    },
+    "healthy": {
+      "title": "Keep your brain healthy",
+      "t1": "Stay physically active",
+      "t2": "Eat a balanced diet",
+      "t3": "Sleep 7–8 hours",
+      "t4": "Keep learning new things",
+      "t5": "Stay connected with people",
+      "t6": "Control sugar and blood pressure"
+    },
+    "cta": {
+      "title": "Worried about the signs?",
+      "text": "See the tests doctors suggest and their approximate cost — or check your risk from your test reports.",
+      "tests": "Explore tests",
+      "risk": "Check your risk"
+    },
+    "memories": {
+      "c1": "Wedding day",
+      "c2": "Our new home",
+      "c3": "First grandchild",
+      "c4": "Yesterday",
+      "note": "Recent memories fade first"
+    },
+    "inGuide": "In this guide",
+    "pauseAnimation": "Pause brain animation",
+    "playAnimation": "Play brain animation"
+  },
+  "tests": {
+    "eyebrow": "Diagnostic reference",
+    "title": "Tests suggested by doctors",
+    "subtitle": "Open a test to see what it does and how much it costs. Costs are approximate and change from city to city.",
+    "journeyTitle": "How doctors usually check",
+    "journey": {
+      "j1": "Memory tests",
+      "j2": "Doctor's examination",
+      "j3": "Blood tests",
+      "j4": "Brain scans",
+      "j5": "Special tests"
+    },
+    "filters": {
+      "all": "All tests",
+      "clinical": "Memory & clinical",
+      "scan": "Brain scans",
+      "lab": "Lab & genetic"
+    },
+    "search": "Search tests…",
+    "count": "{{count}} tests",
+    "approxCost": "Approximate cost",
+    "whatItDoes": "What it does",
+    "type": "Type",
+    "costLevel": {
+      "low": "Low cost",
+      "mid": "Medium cost",
+      "high": "High cost"
+    },
+    "costNote": "Costs are approximate for India and change from city to city and hospital to hospital. Please check with your local hospital.",
+    "viewDetails": "View details",
+    "saved": "Saved to your history",
+    "noResults": "No tests match your search.",
+    "loading": "Loading tests…",
+    "loadError": "Could not load the tests.",
+    "retry": "Try again",
+    "tipTitle": "Start with the simple tests",
+    "tipText": "Doctors choose tests based on symptoms and medical history. Scans and specialized tests may be part of the evaluation.",
+    "costScale": "Cost compared with other tests",
+    "stat1": "tests doctors suggest",
+    "stat2": "approximate price range",
+    "stat3": "kinds of tests",
+    "catalogue": "Test catalogue",
+    "clearSearch": "Clear search",
+    "count_one": "{{count}} test",
+    "count_other": "{{count}} tests"
+  },
+  "soon": {
+    "title": "{{page}} is coming soon",
+    "text": "This feature is planned for a later release. The Alzheimer’s guide and test catalogue are available now.",
+    "back": "Back to About",
+    "tests": "Explore tests"
+  }
+}
