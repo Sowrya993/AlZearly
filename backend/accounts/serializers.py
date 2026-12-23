@@ -22,14 +22,9 @@ def check_password_rules(password):
 
 
 class UserSerializer(serializers.ModelSerializer):
-    has_recovery_email = serializers.SerializerMethodField()
-
-    def get_has_recovery_email(self, user):
-        return bool(user.email)
-
     class Meta:
         model = User
-        fields = ["id", "first_name", "username", "language", "is_staff", "has_recovery_email"]
+        fields = ["id", "first_name", "username", "language", "is_staff"]
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -38,7 +33,6 @@ class RegisterSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False, error_messages={"blank": "required", "required": "required"})
     confirm_password = serializers.CharField(write_only=True, trim_whitespace=False, error_messages={"blank": "required", "required": "required"})
     language = serializers.ChoiceField(choices=["en", "te", "hi"], default="en")
-    email = serializers.EmailField(max_length=254, allow_blank=True, default="", error_messages={"invalid": "email_invalid"})
 
     def validate_first_name(self, value):
         value = value.strip()
@@ -72,7 +66,6 @@ class RegisterSerializer(serializers.Serializer):
             password=validated_data["password"],
             first_name=validated_data["first_name"],
             language=validated_data["language"],
-            email=validated_data["email"],
         )
 
 
@@ -80,19 +73,9 @@ class LanguageSerializer(serializers.Serializer):
     language = serializers.ChoiceField(choices=["en", "te", "hi"])
 
 
-class RecoveryEmailSerializer(serializers.Serializer):
-    email = serializers.EmailField(max_length=254, error_messages={"invalid": "email_invalid"})
-
-
-class PasswordResetRequestSerializer(RecoveryEmailSerializer):
-    username = serializers.CharField(max_length=150)
-
-
-class PasswordResetSerializer(serializers.Serializer):
-    uid = serializers.CharField(max_length=100)
-    token = serializers.CharField(max_length=128)
-    password = serializers.CharField(max_length=128, trim_whitespace=False)
-    confirm_password = serializers.CharField(max_length=128, trim_whitespace=False)
+class PasswordChangeSerializer(serializers.Serializer):
+    password = serializers.CharField(max_length=128, trim_whitespace=False, write_only=True)
+    confirm_password = serializers.CharField(max_length=128, trim_whitespace=False, write_only=True)
 
     def validate(self, data):
         if not check_password_rules(data["password"]):
@@ -100,3 +83,8 @@ class PasswordResetSerializer(serializers.Serializer):
         if data["password"] != data["confirm_password"]:
             raise serializers.ValidationError({"detail": "password_mismatch"})
         return data
+
+
+class PasswordResetSerializer(PasswordChangeSerializer):
+    username = serializers.CharField(max_length=150)
+    current_password = serializers.CharField(trim_whitespace=False, write_only=True)

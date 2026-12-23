@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import Logo from './Logo'
 
-export default function AuthLayout({ children, wide = false }) {
+export default function AuthLayout({ children, wide = false, recovery = false }) {
   const { t } = useTranslation()
 
   return (
-    <main className={wide ? "auth" : "auth auth-login"}>
+    <main className={`auth ${wide ? 'auth-register' : recovery ? 'auth-reset' : 'auth-login'}`}>
       <div className="auth-panel">
         <header className="auth-panel-top">
           <Logo />

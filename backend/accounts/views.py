@@ -7,17 +7,9 @@ POST  /api/auth/logout/     delete the token
 GET   /api/auth/me/         details of the logged-in user
 PATCH /api/auth/language/   save the preferred language
 """
-import logging
-from urllib.parse import urlencode
-
-from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.hashers import make_password
-from django.contrib.auth.tokens import default_token_generator
-from django.core import mail
 from django.db import transaction
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, authentication_classes, permission_classes, throttle_classes
@@ -27,25 +19,18 @@ from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 from history.models import History
 
-from .serializers import (LanguageSerializer, PasswordResetRequestSerializer, PasswordResetSerializer,
-                          RecoveryEmailSerializer, RegisterSerializer, UserSerializer)
+from .serializers import LanguageSerializer, PasswordChangeSerializer, PasswordResetSerializer, RegisterSerializer, UserSerializer
 
 User = get_user_model()
-logger = logging.getLogger(__name__)
 
 
-class ResetRequestThrottle(AnonRateThrottle):
-    scope = "reset_request"
+class PasswordChangeThrottle(UserRateThrottle):
+    scope = "password_change"
     rate = "5/min"
 
 
-class ResetConfirmThrottle(AnonRateThrottle):
-    scope = "reset_confirm"
-    rate = "15/min"
-
-
-class RecoveryEmailThrottle(UserRateThrottle):
-    scope = "recovery_email"
+class PasswordResetThrottle(AnonRateThrottle):
+    scope = "password_reset"
     rate = "5/min"
 
 
@@ -102,64 +87,33 @@ def language(request):
     return Response(UserSerializer(request.user).data)
 
 
-@api_view(["PATCH"])
-@throttle_classes([RecoveryEmailThrottle])
-def recovery_email(request):
-    serializer = RecoveryEmailSerializer(data=request.data)
+@api_view(["POST"])
+@throttle_classes([PasswordChangeThrottle])
+def change_password(request):
+    serializer = PasswordChangeSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    password = request.data.get("password")
-    if not isinstance(password, str) or not request.user.check_password(password):
-        return Response({"detail": "current_password_invalid"}, status=400)
-    request.user.email = serializer.validated_data["email"]
-    request.user.save(update_fields=["email"])
-    return Response(UserSerializer(request.user).data)
+    return _replace_password(request.user, serializer.validated_data["password"])
 
 
 @api_view(["POST"])
 @authentication_classes([])
 @permission_classes([AllowAny])
-@throttle_classes([ResetRequestThrottle])
-def request_password_reset(request):
-    serializer = PasswordResetRequestSerializer(data=request.data)
-    serializer.is_valid(raise_exception=True)
-    values = serializer.validated_data
-    user = User.objects.filter(username__iexact=values["username"], email__iexact=values["email"], is_active=True).first()
-    if user and user.has_usable_password():
-        parameters = urlencode({"uid": urlsafe_base64_encode(force_bytes(user.pk)), "token": default_token_generator.make_token(user)})
-        link = f"{settings.FRONTEND_URL}/reset-password#{parameters}"
-        messages = {
-            "en": ("Reset your AlzEarly password", "Open this link within 30 minutes to reset your password."),
-            "te": ("AlzEarly పాస్‌వర్డ్‌ను మార్చండి", "పాస్‌వర్డ్ మార్చడానికి 30 నిమిషాల్లో ఈ లింక్ తెరవండి."),
-            "hi": ("AlzEarly पासवर्ड रीसेट करें", "पासवर्ड बदलने के लिए 30 मिनट के अंदर यह लिंक खोलें।"),
-        }
-        subject, instruction = messages.get(user.language, messages["en"])
-        try:
-            mail.send_mail(subject, f"{instruction}\n\n{link}", settings.DEFAULT_FROM_EMAIL, [user.email])
-        except Exception:
-            logger.error("AlzEarly password reset email could not be delivered.")
-    return Response({"detail": "reset_requested"}, status=202)
-
-
-@api_view(["POST"])
-@authentication_classes([])
-@permission_classes([AllowAny])
-@throttle_classes([ResetConfirmThrottle])
-def confirm_password_reset(request):
+@throttle_classes([PasswordResetThrottle])
+def password_reset(request):
     serializer = PasswordResetSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    values = serializer.validated_data
-    try:
-        user_id = int(urlsafe_base64_decode(values["uid"]))
-        user = User.objects.filter(pk=user_id, is_active=True).first()
-    except (ValueError, OverflowError):
-        user = None
-    if not user or not user.email or not user.has_usable_password() or not default_token_generator.check_token(user, values["token"]):
-        return Response({"detail": "reset_invalid"}, status=400)
+    data = serializer.validated_data
+    user = authenticate(request, username=data["username"], password=data["current_password"])
+    if user is None:
+        return Response({"detail": "reset_credentials_invalid"}, status=status.HTTP_400_BAD_REQUEST)
+    return _replace_password(user, data["password"])
 
-    replacement = make_password(values["password"])
+
+def _replace_password(user, password):
+    replacement = make_password(password)
     with transaction.atomic():
-        updated = User.objects.filter(pk=user.pk, password=user.password, email=user.email, is_active=True).update(password=replacement)
+        updated = User.objects.filter(pk=user.pk, password=user.password, is_active=True).update(password=replacement)
         if not updated:
-            return Response({"detail": "reset_invalid"}, status=400)
+            return Response({"detail": "password_change_retry"}, status=status.HTTP_409_CONFLICT)
         Token.objects.filter(user_id=user.pk).delete()
-    return Response({"detail": "reset_saved"})
+    return Response(status=status.HTTP_204_NO_CONTENT)

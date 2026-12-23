@@ -39,9 +39,8 @@ export const authApi = {
   logout: () => api.post('/auth/logout/'),
   me: () => api.get('/auth/me/'),
   setLanguage: (language) => api.patch('/auth/language/', { language }),
-  setRecoveryEmail: (data) => api.patch('/auth/recovery-email/', data),
-  requestReset: (data) => api.post('/auth/password-reset/', data),
-  confirmReset: (data) => api.post('/auth/password-reset/confirm/', data),
+  changePassword: (data) => api.post('/auth/change-password/', data),
+  resetPassword: (data) => api.post('/auth/password-reset/', data),
 }
 
 export const testsApi = {

@@ -33,13 +33,14 @@ export default function App() {
       <Routes location={location} key={['/login', '/register', '/forgot-password', '/reset-password'].includes(location.pathname) ? location.pathname : 'app'}>
         <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
         <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
-        <Route path="/forgot-password" element={<GuestOnly><PasswordRecovery mode="request" /></GuestOnly>} />
-        <Route path="/reset-password" element={<PasswordRecovery mode="reset" />} />
+        <Route path="/forgot-password" element={<PasswordRecovery />} />
+        <Route path="/reset-password" element={<Navigate to="/forgot-password" replace />} />
         <Route element={<Protected><Layout /></Protected>}>
           <Route path="/about" element={<About />} />
           <Route path="/tests" element={<Tests />} />
           <Route path="/tests/:id" element={<TestDetail />} />
-          <Route path="/account/recovery" element={<PasswordRecovery mode="manage" />} />
+          <Route path="/account/password" element={<PasswordRecovery mode="change" />} />
+          <Route path="/account/recovery" element={<Navigate to="/account/password" replace />} />
           <Route path="/prediction" element={<ComingSoon page="prediction" />} />
           <Route path="/hospitals" element={<ComingSoon page="hospitals" />} />
           <Route path="/history" element={<ComingSoon page="history" />} />
