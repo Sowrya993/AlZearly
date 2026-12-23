@@ -1,4 +1,8 @@
+from urllib.parse import parse_qs, urlsplit
+
+from django.core import mail
 from django.core.cache import cache
+from django.test import override_settings
 from rest_framework.test import APITestCase
 
 from history.models import History
@@ -52,53 +56,41 @@ class AuthTests(APITestCase):
     def test_pages_need_login(self):
         self.assertEqual(self.client.get("/api/tests/").status_code, 401)
 
-    def test_password_change_requires_a_session_and_updates_only_its_account(self):
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_reset_uses_saved_email_expires_and_revokes_existing_session(self):
         cache.clear()
-        registered = self.register()
-        other = User.objects.create_user(username="someone_else", password="untouched123")
-        endpoint = "/api/auth/change-password/"
-        payload = {"username": other.username, "password": "freshPass012", "confirm_password": "freshPass012"}
-        self.assertEqual(self.client.post(endpoint, payload, format="json").status_code, 401)
-        self.client.credentials(HTTP_AUTHORIZATION="Token " + registered.data["token"])
-        self.assertEqual(self.client.post(endpoint, {**payload, "confirm_password": "other012"}, format="json").status_code, 400)
-        self.assertEqual(self.client.post(endpoint, payload, format="json").status_code, 204)
-        self.assertEqual(self.client.get("/api/auth/me/").status_code, 401)
-        other.refresh_from_db()
-        self.assertTrue(other.check_password("untouched123"))
-        self.client.credentials()
-        login = {"username": "ravi_k", "password": payload["password"]}
-        self.assertEqual(self.client.post("/api/auth/login/", login, format="json").status_code, 200)
-
-    def test_password_reset_rejects_missing_and_blank_current_passwords(self):
-        cache.clear()
-        self.register()
+        registered = self.register(email="recovery@example.com")
         endpoint = "/api/auth/password-reset/"
-        payload = {"username": "ravi_k", "password": "freshPass012", "confirm_password": "freshPass012"}
-        for attempted_update in (payload, {**payload, "current_password": ""}):
-            result = self.client.post(endpoint, attempted_update, format="json")
-            self.assertEqual(result.status_code, 400)
-            self.assertIn("current_password", result.data)
-        self.assertTrue(User.objects.get(username="ravi_k").check_password("memory123"))
-
-    def test_signed_out_password_update_verifies_current_password(self):
-        cache.clear()
-        registered = self.register()
-        endpoint = "/api/auth/password-reset/"
-        payload = {"username": "ravi_k", "password": "freshPass012", "confirm_password": "freshPass012"}
-        incorrect = self.client.post(endpoint, {**payload, "current_password": "wrong012"}, format="json")
-        self.assertEqual(incorrect.status_code, 400)
-        self.assertEqual(incorrect.data["detail"], "reset_credentials_invalid")
-        self.assertTrue(User.objects.get(username="ravi_k").check_password("memory123"))
-
-        updated = self.client.post(endpoint, {**payload, "current_password": "memory123"}, format="json")
-        self.assertEqual(updated.status_code, 204)
+        request = {"username": "ravi_k", "email": "recovery@example.com"}
+        wrong = self.client.post(endpoint, {**request, "email": "unknown@example.com"}, format="json")
+        correct = self.client.post(endpoint, request, format="json")
+        self.assertEqual((wrong.status_code, wrong.data), (correct.status_code, correct.data))
+        self.assertEqual(correct.status_code, 202)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["recovery@example.com"])
+        link = urlsplit(mail.outbox[0].body.splitlines()[-1])
+        self.assertEqual(link.path, "/reset-password")
+        self.assertFalse(link.query)
+        reset = {key: value[0] for key, value in parse_qs(link.fragment).items()}
+        reset.update(password="freshPass012", confirm_password="freshPass012")
+        with override_settings(PASSWORD_RESET_TIMEOUT=-1):
+            self.assertEqual(self.client.post(endpoint + "confirm/", reset, format="json").status_code, 400)
+        self.assertEqual(self.client.post(endpoint + "confirm/", reset, format="json").status_code, 200)
+        self.assertEqual(self.client.post(endpoint + "confirm/", reset, format="json").status_code, 400)
         self.client.credentials(HTTP_AUTHORIZATION="Token " + registered.data["token"])
         self.assertEqual(self.client.get("/api/auth/me/").status_code, 401)
         self.client.credentials()
-        login = "/api/auth/login/"
-        self.assertEqual(self.client.post(login, {"username": "ravi_k", "password": "memory123"}, format="json").status_code, 400)
-        self.assertEqual(self.client.post(login, {"username": "ravi_k", "password": payload["password"]}, format="json").status_code, 200)
+        credentials = {"username": "ravi_k", "password": reset["password"]}
+        self.assertEqual(self.client.post("/api/auth/login/", credentials, format="json").status_code, 200)
 
-    def test_email_and_code_recovery_endpoints_are_removed(self):
-        for path in ("recovery-email", "recovery-code"):
-            self.assertEqual(self.client.post(f"/api/auth/{path}/", {}, format="json").status_code, 404)
+    def test_existing_account_can_add_recovery_email_with_current_password(self):
+        cache.clear()
+        registered = self.register()
+        self.client.credentials(HTTP_AUTHORIZATION="Token " + registered.data["token"])
+        endpoint = "/api/auth/recovery-email/"
+        data = {"email": "recovery@example.com", "password": "wrong123"}
+        self.assertEqual(self.client.patch(endpoint, data, format="json").status_code, 400)
+        response = self.client.patch(endpoint, {**data, "password": "memory123"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.data["has_recovery_email"])
+        self.assertEqual(User.objects.get(username="ravi_k").email, data["email"])

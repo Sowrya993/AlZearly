@@ -28,6 +28,15 @@ if not SECRET_KEY:
     SECRET_KEY = local_key.read_text(encoding="ascii").strip()
 
 FRONTEND_URL = os.environ.get("ALZEARLY_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+PASSWORD_RESET_TIMEOUT = 30 * 60
+EMAIL_BACKEND = os.environ.get("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = os.environ.get("DJANGO_EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("DJANGO_EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("DJANGO_EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("DJANGO_EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("DJANGO_EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "AlzEarly <no-reply@localhost>")
 
 # Local only: the app runs on the user's own computer.
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]

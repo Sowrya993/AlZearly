@@ -24,11 +24,22 @@ Admin panel (edit test costs, view history): `cd backend && python manage.py cre
 
 Run `python manage.py test` in `backend` to run the backend tests.
 
-### Change a password
+### Password recovery
 
-While signed in, choose **Change password** in the sidebar. Enter and confirm the new password. AlzEarly saves it and signs the user out so they can log in with the new password.
+Set a recovery email when registering, or sign in and choose **Recovery email** in the sidebar to add one to an existing account. Users who already forgot their password and have no recovery email can contact the local AlzEarly administrator, who can verify the account owner and set the address in Django admin.
 
-From the login screen, **Forgot password?** opens the password update form. Enter the username and current password, then enter and confirm the new password. The update requires either the current password or a signed-in session.
+On the sign-in page, choose **Forgot password?** and enter the username and recovery email. The one-use link expires after 30 minutes. Setting a new password revokes the existing API session token. The default local setup prints the email in the Django terminal. To deliver email to an inbox, configure an SMTP provider before starting Django. Keep its credentials outside the checkout.
+
+| Environment variable | Example or purpose |
+|---|---|
+| `DJANGO_EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` |
+| `DJANGO_EMAIL_HOST` | Your provider's SMTP hostname |
+| `DJANGO_EMAIL_PORT` | `587` for a provider that uses STARTTLS |
+| `DJANGO_EMAIL_USE_TLS` | `1` for STARTTLS |
+| `DJANGO_EMAIL_HOST_USER`, `DJANGO_EMAIL_HOST_PASSWORD` | Your SMTP login and password |
+| `DJANGO_DEFAULT_FROM_EMAIL` | Sender address approved by your provider |
+| `ALZEARLY_FRONTEND_URL` | Reset-link origin, defaults to `http://localhost:3000` |
+| `DJANGO_SECRET_KEY` | Set a private key when `DJANGO_DEBUG=0`. Local development creates its own ignored key file. |
 
 ## What is inside
 
@@ -42,7 +53,8 @@ From the login screen, **Forgot password?** opens the password update form. Ente
 ```
 POST  /api/auth/register/     POST /api/auth/login/     POST /api/auth/logout/
 GET   /api/auth/me/           PATCH /api/auth/language/
-POST  /api/auth/change-password/     POST /api/auth/password-reset/
+PATCH /api/auth/recovery-email/
+POST  /api/auth/password-reset/       POST /api/auth/password-reset/confirm/
 GET   /api/tests/                     GET  /api/tests/<id>/
 POST  /api/tests/<id>/click/
 ```

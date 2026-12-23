@@ -1,4 +1,4 @@
-import { Activity, BookOpen, FlaskConical, History, Hospital, KeyRound, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
+import { Activity, BookOpen, FlaskConical, History, Hospital, LogOut, Mail, Menu, ShieldCheck, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -35,7 +35,7 @@ function Sidebar({ name, username, onLogout, onClose }) {
         ))}
       </nav>
       <div className="side-tools">
-        <NavLink to="/account/password" className="nav-link" onClick={onClose}><KeyRound size={18} aria-hidden="true" />{t('recovery.changeTitle')}</NavLink>
+        <NavLink to="/account/recovery" className="nav-link" onClick={onClose}><Mail size={18} aria-hidden="true" />{t('recovery.email')}</NavLink>
         <LanguageSwitcher tone={onClose ? 'drawer' : 'sidebar'} />
         <div className="nav-account">
           <span className="avatar" aria-hidden="true">{name.charAt(0).toUpperCase()}</span>

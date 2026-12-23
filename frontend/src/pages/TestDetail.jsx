@@ -1,38 +1,9 @@
-import {
-  Activity, ArrowLeft, ArrowUpRight, BookOpen, ChevronDown, CircleCheck, CircleHelp, ClipboardList, Clock, FileCheck, FileText,
-  Info, Play, PlayCircle, Stethoscope,
-} from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, ClipboardList, Info, PlayCircle } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { testsApi } from '../services/api'
-import { categoryOf, photoOf, priceOf, secondPhotoOf, testGuides } from '../services/testGuides'
-
-const FACT_ICONS = [Clock, Stethoscope, Activity, FileText]
-
-/* The YouTube player is only loaded after the visitor presses play. */
-function StudyVideo({ clip, poster }) {
-  const { t } = useTranslation()
-  const [playing, setPlaying] = useState(false)
-  return (
-    <section className="study-panel study-watch">
-      <h2><PlayCircle size={21} aria-hidden="true" /> {t('study.watch')}</h2>
-      <div className="study-player">
-        {playing ? (
-          <iframe src={`https://www.youtube.com/embed/${clip.id}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`} title={clip.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-        ) : (
-          <button type="button" onClick={() => setPlaying(true)} aria-label={t('study.play', { title: clip.title })}>
-            <img src={poster} alt="" loading="lazy" decoding="async" />
-            <span className="study-play" aria-hidden="true"><Play size={30} fill="currentColor" /></span>
-          </button>
-        )}
-      </div>
-      <p className="study-clip"><strong>{clip.title}</strong><span>{t('study.videoBy', { channel: clip.channel })} · {t('study.videoNote')}</span>
-        <a href={`https://www.youtube.com/watch?v=${clip.id}`} target="_blank" rel="noreferrer">{t('study.openYoutube')} <ArrowUpRight size={14} aria-hidden="true" /></a></p>
-    </section>
-  )
-}
+import { categoryOf, photoOf, priceOf, testGuides } from '../services/testGuides'
 
 export default function TestDetail() {
   const { t, i18n } = useTranslation()
@@ -81,8 +52,6 @@ export default function TestDetail() {
   const title = test[`name_${lang}`] || test.name_en
   const description = test[`description_${lang}`] || test.description_en
   const [purpose, steps, results, limits] = guide ? t(`study.guides.${guide.key}`, { returnObjects:true }) : []
-  const more = guide ? t(`study.more.${guide.key}`, { returnObjects:true }) : null
-  const factLabels = t('study.factLabels', { returnObjects:true })
   return (
     <article className="test-study" aria-labelledby="test-study-title">
       {backLink}
@@ -94,45 +63,14 @@ export default function TestDetail() {
         </div>
         <img src={photoOf(test)} width={780} height={520} alt="" fetchPriority="high" />
       </header>
-      {more && <section className="study-facts" aria-label={t('study.glance')}>
-        <dl>{more.facts.map((fact, index) => {
-          const Icon = FACT_ICONS[index]
-          return <div key={factLabels[index]}><Icon size={21} strokeWidth={1.7} aria-hidden="true" /><dt>{factLabels[index]}</dt><dd>{fact}</dd></div>
-        })}</dl>
-      </section>}
       <div className="study-layout">
         <div className="study-main">
-          {guide?.clip && <StudyVideo key={guide.clip.id} clip={guide.clip} poster={secondPhotoOf(guide)} />}
-          <section className="study-panel study-lead">
-            <h2>{t('study.purpose')}</h2>
-            <p>{purpose || description}</p>
-          </section>
-          {more && <section className="study-panel">
-            <h2>{t('study.areas')}</h2>
-            <ul className="study-areas">{more.areas.map((area) => {
-              const cut = area.indexOf(': ')
-              return <li key={area}><CircleCheck size={18} aria-hidden="true" />
-                <span>{cut > 0 ? <><strong>{area.slice(0, cut)}</strong><span className="study-area-text">{area.slice(cut + 2)}</span></> : area}</span></li>
-            })}</ul>
+          <section className="study-panel"><h2>{t('study.purpose')}</h2><p>{purpose || description}</p></section>
+          {steps && <section className="study-panel"><h2>{t('study.steps')}</h2>
+            <ol className="study-steps">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
           </section>}
-          {steps && <section className="study-panel">
-            <h2>{t('study.steps')}</h2>
-            <ol className="study-timeline">{steps.map((step) => <li key={step}><p>{step}</p></li>)}</ol>
-          </section>}
-          {(results || limits) && <div className="study-pair">
-            {results && <section className="study-panel study-use">
-              <h2><span className="study-icon"><FileCheck size={19} aria-hidden="true" /></span>{t('study.results')}</h2><p>{results}</p>
-            </section>}
-            {limits && <section className="study-panel study-limits">
-              <h2><span className="study-icon"><Info size={19} aria-hidden="true" /></span>{t('study.limits')}</h2><p>{limits}</p>
-            </section>}
-          </div>}
-          {more && <section className="study-panel">
-            <h2><span className="study-icon"><CircleHelp size={19} aria-hidden="true" /></span>{t('study.faq')}</h2>
-            <div className="study-faq">{more.faq.map(([question, answer], index) => (
-              <details key={question}><summary><span className="study-q" aria-hidden="true">{index + 1}</span><span>{question}</span><ChevronDown size={18} aria-hidden="true" /></summary><p>{answer}</p></details>
-            ))}</div>
-          </section>}
+          {results && <section className="study-panel"><h2>{t('study.results')}</h2><p>{results}</p></section>}
+          {limits && <section className="study-panel study-limits"><h2><Info size={21} aria-hidden="true" /> {t('study.limits')}</h2><p>{limits}</p></section>}
         </div>
         <aside className="study-aside">
           <div className="study-panel study-cost"><span>{t('tests.approxCost')}</span><strong>{priceOf(test)}</strong><p>{t('tests.costNote')}</p></div>

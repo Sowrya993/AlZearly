@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Lock, User, UserRound } from 'lucide-react'
+import { ArrowRight, Check, Lock, Mail, User, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
@@ -34,7 +34,7 @@ export default function Register() {
   const { register } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({
-    first_name: '', username: '', password: '', confirm_password: '',
+    first_name: '', username: '', email: '', password: '', confirm_password: '',
   })
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -96,6 +96,11 @@ export default function Register() {
             hint={badUsername && <p className="hint bad">{t('auth.rules.username')}</p>}>
             <input id="username" value={form.username} onChange={set('username')} placeholder={t('auth.usernamePh')} autoComplete="username" />
           </Field>
+          <div className="recovery-field-wide">
+            <Field id="register-email" label={t('recovery.emailOptional')} icon={Mail}>
+              <input id="register-email" type="email" value={form.email} onChange={set('email')} placeholder={t('recovery.emailPlaceholder')} autoComplete="email" />
+            </Field>
+          </div>
           <Field id="password" label={t('auth.password')} icon={Lock}>
             <PasswordInput id="password" value={form.password} onChange={set('password')} placeholder={t('auth.passwordPh')} autoComplete="new-password" />
           </Field>
