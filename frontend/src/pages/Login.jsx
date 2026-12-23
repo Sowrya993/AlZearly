@@ -37,6 +37,7 @@ export default function Login() {
         <h1>{t('auth.welcome')}</h1>
       </div>
 
+      {location.state?.passwordChanged && <p className="recovery-status" role="status">{t('recovery.passwordSaved')}</p>}
       <form onSubmit={submit} noValidate>
         <ErrorAlert code={error} />
         <Field id="username" label={t('auth.username')} icon={User}>
@@ -52,7 +53,9 @@ export default function Login() {
         </button>
       </form>
 
-      <Link className="auth-recovery-link" to="/forgot-password" state={{ username }}>{t('recovery.forgot')}</Link>
+      <Link className="auth-recovery-link" to="/forgot-password" state={{ username }}>
+        {t('recovery.forgot')}
+      </Link>
 
       <p className="auth-switch">
         {t('auth.noAccount')} <Link to="/register">{t('auth.createOne')}</Link>
